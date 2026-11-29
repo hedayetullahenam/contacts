@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Official social media and contact links for Hedayetullah Enam.">
+  <title>Hedayetullah Enam | Official Links</title>
+  <style>
+    :root { color-scheme: dark; --bg:#070b14; --panel:#0d1627; --line:#243653; --blue:#8fb6f4; --muted:#a8b6cc; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; padding:36px 16px;
+      display:flex; align-items:center; justify-content:center;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color:#f5f7fb;
+      background: radial-gradient(ellipse at 50% 0%, #182b49 0%, #0b1322 38%, #060910 78%);
+    }
+    .card {
+      width:min(100%, 440px); padding:34px 24px 24px;
+      border:1px solid rgba(143,182,244,.22); border-radius:28px;
+      background:linear-gradient(155deg, rgba(17,29,49,.97), rgba(7,12,22,.98));
+      box-shadow:0 24px 80px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.04);
+      text-align:center;
+    }
+    .avatar-wrap {
+      width:142px; height:142px; margin:0 auto 20px; padding:5px;
+      border-radius:50%; border:1px solid #7899ca;
+      box-shadow:0 0 0 7px rgba(89,130,190,.08), 0 12px 35px rgba(0,0,0,.35);
+      background:#111b2b;
+    }
+    .avatar { display:block; width:100%; height:100%; object-fit:cover; object-position:center 35%; border-radius:50%; }
+    h1 { margin:0; font-size:clamp(25px, 6vw, 31px); letter-spacing:.2px; font-weight:700; }
+    .eyebrow { margin:9px 0 5px; color:var(--blue); font-size:10px; font-weight:700; letter-spacing:2.6px; }
+    .sub { margin:0 0 26px; color:var(--muted); font-size:13px; }
+    .links { display:grid; gap:11px; }
+    .link {
+      display:flex; align-items:center; gap:14px; min-height:59px; padding:13px 16px;
+      color:#f5f7fb; text-decoration:none; text-align:left;
+      border:1px solid var(--line); border-radius:15px;
+      background:linear-gradient(110deg, rgba(27,45,72,.78), rgba(13,23,39,.9));
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .link:hover, .link:focus-visible { transform:translateY(-2px); border-color:#7196cb; background:#172945; outline:none; }
+    .symbol {
+      width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center;
+      border-radius:11px; background:#1b3152; color:#c8dcff; font-size:17px; font-weight:700;
+    }
+    .brand-icon { background:transparent; }
+    .brand-icon svg { width:30px; height:30px; display:block; }
+    .locked-link { cursor:pointer; font:inherit; width:100%; }
+    .locked-link .hint { color:#c0cbe0; }
+    .lock-status { color:#9bb9e8; font-size:16px; }
+    .contact-modal {
+      position:fixed; inset:0; z-index:10; display:none; align-items:center; justify-content:center;
+      padding:20px; background:rgba(2,6,14,.78); backdrop-filter:blur(8px);
+    }
+    .contact-modal.open { display:flex; }
+    .modal-panel {
+      width:min(100%, 360px); padding:26px 22px; border:1px solid rgba(143,182,244,.3);
+      border-radius:22px; background:linear-gradient(155deg,#14233a,#080e19);
+      box-shadow:0 24px 70px rgba(0,0,0,.55); text-align:center;
+    }
+    .modal-panel h2 { margin:10px 0 7px; font-size:20px; }
+    .modal-panel p { margin:0 0 18px; color:var(--muted); font-size:12px; line-height:1.5; }
+    .password-input {
+      width:100%; padding:13px 14px; border:1px solid #344968; border-radius:12px;
+      outline:none; color:#fff; background:#091322; font:inherit; font-size:14px;
+    }
+    .password-input:focus { border-color:#8fb6f4; }
+    .unlock-button {
+      width:100%; margin-top:12px; padding:13px; border:0; border-radius:12px;
+      color:#08111f; background:#a9c7f5; font-weight:750; cursor:pointer;
+    }
+    .modal-error { min-height:18px; margin-top:10px; color:#ff9b9b; font-size:11px; }
+    .hidden-contact { display:none; }
+    .hint.number-hint { font-size:11px; letter-spacing:.15px; }
+    .label { flex:1; font-size:14px; font-weight:650; }
+    .hint { display:block; margin-top:3px; color:#9eacc1; font-size:11px; font-weight:400; }
+    .arrow { color:#9bb9e8; font-size:20px; }
+    .footer { margin:24px 0 0; color:#70819c; font-size:9px; letter-spacing:2px; }
+    @media (prefers-reduced-motion: reduce) { .link { transition:none; } .link:hover { transform:none; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar-wrap"><img class="avatar" src="profile.png" alt="Hedayetullah Enam profile photo"></div>
+    <h1>Hedayetullah Enam</h1>
+    <p class="eyebrow">OFFICIAL SOCIAL CONNECTIONS</p>
+    <p class="sub">Connect with me</p>
+
+    <nav class="links" aria-label="Social media and contact links">
+      <a class="link" href="https://www.facebook.com/share/1CKU6jyrKH/" target="_blank" rel="noopener noreferrer">
+        <span class="symbol brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg></span><span class="label">Facebook<span class="hint">Visit my Facebook profile</span></span><span class="arrow">↗</span>
+      </a>
+      <a class="link" href="https://www.instagram.com/hedayetullah_enam?avpt=eHphZjR5dDJlejg3" target="_blank" rel="noopener noreferrer">
+        <span class="symbol brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".45" stop-color="#FA7E1E"/><stop offset=".72" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#igGrad)" stroke-width="2.3"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGrad)" stroke-width="2.3"/><circle cx="17.6" cy="6.6" r="1.25" fill="#D62976"/></svg></span><span class="label">Instagram<span class="hint">@hedayetullah_enam</span></span><span class="arrow">↗</span>
+      </a>
+      <button class="link locked-link" type="button" data-contact-lock aria-label="Unlock WhatsApp and phone contacts">
+        <span class="symbol brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2.2 22l5.5-1.4A9.9 9.9 0 1 0 12 2Zm0 17.9a8 8 0 0 1-4.1-1.1l-.3-.2-3.3.9.9-3.2-.2-.3A8 8 0 1 1 12 19.9Z"/><path fill="#25D366" d="M16.5 13.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4 1.9.8 2.3.6 2.7.6.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg></span>
+        <span class="symbol" aria-hidden="true" style="color:#72b7ff;background:#142b48">☎</span>
+        <span class="label">WhatsApp &amp; Phone<span class="hint">Unlock to view contact details</span></span>
+        <span class="lock-status" aria-hidden="true">🔒</span>
+      </button>
+      <a class="link hidden-contact" id="whatsappLink" href="https://wa.me/qr/LB57BRTEIDZGN1" target="_blank" rel="noopener noreferrer">
+        <span class="symbol brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2.2 22l5.5-1.4A9.9 9.9 0 1 0 12 2Zm0 17.9a8 8 0 0 1-4.1-1.1l-.3-.2-3.3.9.9-3.2-.2-.3A8 8 0 1 1 12 19.9Z"/></svg></span><span class="label">WhatsApp<span class="hint">Chat with me on WhatsApp</span></span><span class="arrow">↗</span>
+      </a>
+      <a class="link hidden-contact" id="phone1Link" href="tel:01346065197">
+        <span class="symbol">☎</span><span class="label">Phone 1<span class="hint number-hint">01346065197</span></span><span class="arrow">↗</span>
+      </a>
+      <a class="link hidden-contact" id="phone2Link" href="tel:01974360573">
+        <span class="symbol">☎</span><span class="label">Phone 2<span class="hint number-hint">01974360573</span></span><span class="arrow">↗</span>
+      </a>
+    </nav>
+    <p class="footer">PERSONAL DIGITAL IDENTITY</p>
+  </main>
+
+  <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div style="font-size:28px;color:#d6b56d" aria-hidden="true">♙</div>
+      <h2 id="modalTitle">Private Contact Access</h2>
+      <p>Enter the password once to unlock WhatsApp and both phone numbers.</p>
+      <form id="unlockForm">
+        <input class="password-input" id="contactPassword" type="password" placeholder="Enter your password" autocomplete="off" required>
+        <button class="unlock-button" type="submit">Unlock Contacts</button>
+      </form>
+      <div class="modal-error" id="passwordError" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "heenam_contacts_unlocked_v1";
+      const PASSWORD = "enam";
+      const modal = document.getElementById("contactModal");
+      const form = document.getElementById("unlockForm");
+      const input = document.getElementById("contactPassword");
+      const error = document.getElementById("passwordError");
+      const lockedButton = document.querySelector("[data-contact-lock]");
+      const privateLinks = ["whatsappLink", "phone1Link", "phone2Link"]
+        .map(id => document.getElementById(id));
+
+      function unlockContacts() {
+        privateLinks.forEach(link => link.classList.remove("hidden-contact"));
+        lockedButton.classList.add("hidden-contact");
+        try { localStorage.setItem(STORAGE_KEY, "yes"); } catch (_) {}
+      }
+
+      function openModal() {
+        modal.classList.add("open");
+        error.textContent = "";
+        input.value = "";
+        input.focus();
+      }
+
+      lockedButton.addEventListener("click", openModal);
+      modal.addEventListener("click", event => {
+        if (event.target === modal) modal.classList.remove("open");
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") modal.classList.remove("open");
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (input.value === PASSWORD) {
+          unlockContacts();
+          modal.classList.remove("open");
+        } else {
+          error.textContent = "Incorrect password. Please try again.";
+          input.select();
+        }
+      });
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === "yes") unlockContacts();
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
