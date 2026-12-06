@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://hedayetullahenam.github.io/contacts/sitemap.xml
